@@ -1,0 +1,16 @@
+create table students(studentid int, name varchar(50),city varchar(30),marks int);
+
+insert into students values(1,'hetvin','saldi',97);
+insert into students values(2,'het','amreli',80);
+insert into students values(3,'hetvik','babra',87);
+insert into students values(4,'hetal','surat',77);
+insert into students values(5,'hirva','akdiya',70);
+
+select * from students;
+select * from students_marks; 
+select * from students_city; 
+
+
+create view students_marks as select name,city,marks from students where marks>=80;
+
+create view students_city as select name,city,studentid from students where city='surat';

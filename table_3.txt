@@ -1,0 +1,63 @@
+
+create table salesman_master_2(salesmanno varchar2(6),salesmanname varchar2(20),address1 varchar2(30),address2 varchar2(30),city varchar2(20),pincode number(8),state varchar2(20),salamt number(8,2),tgttoget number(6,2),ytdsales number(6,2),remarks varchar2(60));
+
+select * from salesman_master_2;
+
+insert into salesman_master_2 values ('s00001','aman','a/14','worli','mumbai',400002,'maharashtra',3000,100,50,'good');
+insert into salesman_master_2 values ('s00002','omkar','65','nariman','mumbai',400001,'maharashtra',3000,200,100,'good');
+insert into salesman_master_2 values ('s00003','raj','p-7','bandra','mumbai',4000032,'maharashtra',3000,200,100,'good');
+insert into salesman_master_2 values ('s00004','ashish','a/5','juhu','mumbai',400044,'maharashtra',3000,200,100,'good');
+
+SALESMANNO	SALESMANNAME	ADDRESS1	ADDRESS2	CITY	PINCODE	STATE	SALAMT	TGTTOGET	YTDSALES	REMARKS
+s00001	aman	a/14	worli	mumbai	400002	maharashtra	3000	100	50	good
+s00002	omkar	65	nariman	mumbai	400001	maharashtra	3000	200	100	good
+s00003	raj	p-7	bandra	mumbai	4000032	maharashtra	3000	200	100	good
+s00004	ashish	a/5	juhu	mumbai	400044	maharashtra	3000	200	100	good
+
+
+
+
+
+
+PRODUCTNO	DESCRIPTION	PROFITPERCENT	UNITMASTER	QTYONHAND	REORDERLVL	SELLPRICE	COSTPRICE
+p00001	t-shirts	5	piece	200	50	350	250
+p0345	shirts	6	piece	150	50	500	350
+p06734	cotton jeans	5	piece	100	20	600	450
+p06734	jeans	5	piece	100	20	750	500
+p07868	trousers	2	piece	150	50	850	550
+p07885	pull over	2.5	piece	80	30	700	450
+p07975	lycra tops	5	piece	70	30	300	175
+p08865	skirts	5	piece	75	30	450	300
+
+
+
+
+
+
+select * from client_master_2;
+
+select * from product_master_2;
+
+select * from salesman_master_2;
+
+select *from client_master_2;
+
+select name from client_master_2;
+
+
+
+
+
+
+
+
+
+
+CLIENTNO	NAME	ADDRESS1	ADDRESS2	CITY	PINCODE	STATE	BALDUE
+c00001	rakesh joshi	-	-	mumbai	400054	maharashtra	15000
+c00002	mayur patel	-	-	madras	780001	tamilnadu	0
+c00003	ishita mehta	-	-	mumbai	400057	maharashtra	5000
+c00004	amit solanki	-	-	bangalore	560001	karnataka	0
+c00005	hiren pandya	-	-	mumbai	400060	maharashtra	2000
+c00006	dipak sharma	-	-	bangalore	560050	karnataka	0
+

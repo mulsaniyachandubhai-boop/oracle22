@@ -1,0 +1,6 @@
+select translate ('123456','236','hhh') "translate" from dual;
+select replace ('jack and jue','j','bl') "replace" from dual;
+select replace (ename,'ram','sita')ename from emp;
+select chr(65) || chr(66) ||chr(67) || chr(68)"name" from dual;
+select coalesce (null,null,null,'bca sem 3',null,'bca') "nullname" from dual;
+select decode(1,1,'equal','not equal')"value" from dual;

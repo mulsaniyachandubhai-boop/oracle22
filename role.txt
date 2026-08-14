@@ -1,0 +1,10 @@
+create role sy_bca;
+grant select,insert,update on emp to sy_bca;
+
+create user dhruv identified by manager;
+create user raj identified by manager;
+create user meet identified by manager;
+
+grant sy_bca dhruv;
+grant sy_bca raj;
+grant sy_bca meet;

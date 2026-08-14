@@ -1,0 +1,26 @@
+create table student_data (s_id number(3)primary key, s_num varchar2(50),per number(5,2),class varchar2(20),dob date,city varchar2(30));
+select *from student_data;
+insert into student_data values(1,'hetvin',85,'a',date'2004-08-25','saldi');
+insert into student_data values(4,'meet',88,'a',date'2005-07-24','surat');
+insert into student_data values(2,'raj',83.5,'b',date'2006-05-23','rajkot');
+insert into student_data values(3,'ram',90,'a',date'2006-09-28','delhi');
+insert into student_data values(5,'sita',99,'a',date'2004-12-25','ahemdabad');
+insert into student_data values(9,'man',97,'a',date'2002-02-22','amreli');
+insert into student_data values(7,'siya',80,'b',date'2008-07-25','sheetal');
+insert into student_data values(8,'hiren',70,'c',date'2005-07-23','lalavadar');
+insert into student_data values(10,'het',93,'a',date'2003-05-25','surat');
+insert into student_data values(11,'hetu',98,'a',date'2009-08-25','punjab');
+
+
+
+select * from student_data ;
+update student_data set class='b' where city='surat';
+delete from student_data where per<80;
+select distinct class from student_data;
+select * from student_data order by per;
+select s_num from student_data where s_num like 'h%';
+select class,avg(per) from student_data group by class;
+select * from student_data where city='amreli',class='b';
+select * from student_data where extract(year from dob) between 2004 and 2005;
+alter table student_data add mobile_no number(10);
+desc student_data;

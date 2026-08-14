@@ -1,0 +1,35 @@
+select * from client_master_2;
+select * from product_master_2;
+select * from salesman_master_2
+
+
+
+select name from client_master_2;
+select * from client_master_2;
+select name,city,state from client_master_2;
+select DESCRIPTION from product_master_2 ;
+select * from client_master_2 where city='mumbai';
+select SALESMANNAME from salesman_master_2 where SALAMT=3000;
+
+
+
+
+
+
+update client_master_2 set city='bangalore' where clientno='c00005';
+update client_master_2 set baldue=1000 where clientno='c00001';
+update product_master_2 set costprice=950 where DESCRIPTION ='trousers';
+update client_master_2 set city='pune' where clientno='c00005';
+update product_master_2 set sellprice=350 where description='lycra tops';
+update salesman_master_2 set address1, address2, city, pincode, state set salesmanno='c00002';
+
+
+
+
+
+
+alter table client_master_2 add(telephone number(10));
+alter table product_master_2 modify(SELLPRICE number(10,2));
+alter table product_master_2 add(profit number(12));
+alter table product_master_2 rename to sman_mast;
+
