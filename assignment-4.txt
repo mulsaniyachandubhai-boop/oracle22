@@ -1,4 +1,10 @@
+
+----------------------------------------------------------------------------------------------------------------------------------
+
 (1)
+
+
+
 create table client_master_23 (clientno varchar2(6)primary key,
 name varchar(15)not null,
 address1 varchar(5),
@@ -19,7 +25,7 @@ insert into client_master_23 values('C00006','dipak sharma','null','null','banga
 
 select *from client_master_23 ;
 
-
+----------------------------------------------------------------------------------------------------------------------------------
 (2)
 create table product_master_23
 (
@@ -46,6 +52,8 @@ insert into product_master_23 values('P07975','lycra tops',5,'piece',70,30,300,1
 insert into product_master_23 values('P00001','skirts',5,'piece',75,30,450,300);
 
 select * from product_master_23 
+----------------------------------------------------------------------------------------------------------------------------
+
 
 (3)
 create table salesman_master_23 
@@ -72,7 +80,7 @@ insert into salesman_master_23 values ('S00004','ashish','a/5','juhu','mumbai',4
 
 SELECT * FROM salesman_master_23 ;
 
-
+------------------------------------------------------------------------------------------------------------------------------
 
 
 (4)
@@ -103,7 +111,7 @@ insert into sales_order_23 values ('O19003','C00004',to_date('03-apr-04','dd-mm-
 insert into sales_order_23 values ('O46866','C00005',to_date('20-may-04','dd-mm-yyy'),null,'S00002','p','n',to_date('22-may-04','dd-mm-yyy'),'cancelled');
 insert into sales_order_23 values ('O19008','C00006',to_date('24-may-04','dd-mm-yyy'),null,'S00004','f','n',to_date('26-july-04','dd-mm-yyy'),'fulfilled');
 
-
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 (5)
 create table sales_order_details_23 
@@ -140,6 +148,9 @@ ____________________________
 query
 ____________________________
 [a]
+
+
+-----------------------------------------------------------------------------------------------
 select * from client_master_23; 
 select * from product_master_23; 
 select * from salesman_master_23; 
@@ -165,7 +176,7 @@ SELECT * FROM Product_MASTER_23 WHERE QtyOnHand < REORDERLVL;
 -----------------------------------------------------------------------------------------
 [b]
 
-
+------------------------------------------------------------------------------------------
 
 SELECT ORDERNO, TO_CHAR(ORDERDATE, 'DAY') AS DAY FROM SALES_ORDER_23;
 
@@ -178,7 +189,7 @@ SELECT SYSDATE + 15 AS DATE_AFTER_15_DAYS FROM DUAL;
 -----------------------------------------------------------------------------------------
 
 [c]
-
+-----------------------------------------------------------------------------------------------
 
 SELECT P.DESCRIPTION,SUM(S.QTYDISP) AS TOTAL_QTY_SOLD FROM PRODUCT_MASTER_23 P, SALES_ORDER_DETAILS_23 S 
 WHERE P.PRODUCTNO = S.PRODUCTNO
@@ -205,6 +216,7 @@ AND TO_CHAR(O.ORDERDATE,'MON') = 'JUN';
 --------------------------------------------------------------------------------------------
 
 [d]
+--------------------------------------------------------------------------------------------------
 
 SELECT P.PRODUCTNO, P.DESCRIPTION
 FROM CLIENT_MASTER_23 C,
@@ -281,3 +293,68 @@ AND D.PRODUCTNO = P.PRODUCTNO
 AND O.CLIENTNO IN ('C00001','C00002');
 
 -------------------------------------------------------------------------------------------------------------
+
+[e]
+-------------------------------------------------------------------------------------------------------------
+
+
+SELECT PRODUCTNO, DESCRIPTION
+FROM PRODUCT_MASTER_23
+WHERE PRODUCTNO NOT IN
+(
+    SELECT PRODUCTNO
+    FROM SALES_ORDER_DETAILS_23
+);
+
+SELECT NAME AS CUSTOMERNAME,
+       ADDRESS1,
+       ADDRESS2,
+       CITY,
+       PINCODE
+FROM CLIENT_MASTER_23
+WHERE CLIENTNO =
+(
+    SELECT CLIENTNO
+    FROM SALES_ORDER_23
+    WHERE ORDERNO = 'O19001'
+);
+
+SELECT NAME
+FROM CLIENT_MASTER_23
+WHERE CLIENTNO IN
+(
+    SELECT CLIENTNO
+    FROM SALES_ORDER_23
+    WHERE ORDERDATE < TO_DATE('01-MAY-04','DD-MON-YY')
+);
+
+SELECT CLIENTNO, NAME
+FROM CLIENT_MASTER_23
+WHERE CLIENTNO IN
+(
+    SELECT CLIENTNO
+    FROM SALES_ORDER_23
+    WHERE ORDERNO IN
+    (
+        SELECT ORDERNO
+        FROM SALES_ORDER_DETAILS_23
+        WHERE PRODUCTNO =
+        (
+            SELECT PRODUCTNO
+            FROM PRODUCT_MASTER_23
+            WHERE DESCRIPTION = 'Lycra Tops'
+        )
+    )
+);
+SELECT NAME
+FROM CLIENT_MASTER_23
+WHERE CLIENTNO IN
+(
+    SELECT O.CLIENTNO
+    FROM SALES_ORDER_23 O,
+         SALES_ORDER_DETAILS_23 D
+    WHERE O.ORDERNO = D.ORDERNO
+    GROUP BY O.CLIENTNO
+    HAVING SUM(D.QTYORDERED * D.PRODUCTRATE) >= 10000
+);
+
